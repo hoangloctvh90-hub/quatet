@@ -314,11 +314,11 @@ export function getDiscountTier(boxQuantity: number): DiscountTierInfo {
   const safeQty = Math.max(1, Math.floor(boxQuantity));
   const canCustomizeLogo = safeQty >= 5;
 
-  if (safeQty >= 50) {
+  if (safeQty >= 25) {
     return {
       canCustomizeLogo,
       discountPercent: 15,
-      tierLabel: 'Chiết khấu 15% (áp dụng từ 50 hộp, thay thế mức 10%)',
+      tierLabel: 'Ưu đãi 15% (áp dụng từ 25 hộp, thay thế mức 10%)',
     };
   }
   if (safeQty >= 10) {
@@ -331,6 +331,6 @@ export function getDiscountTier(boxQuantity: number): DiscountTierInfo {
   return {
     canCustomizeLogo,
     discountPercent: 0,
-    tierLabel: 'Chưa áp dụng chiết khấu (từ 10 hộp giảm 10%, từ 50 hộp giảm 15%)',
+    tierLabel: 'Chưa áp dụng chiết khấu (từ 10 hộp giảm 10%, từ 25 hộp giảm 15%)',
   };
 }
