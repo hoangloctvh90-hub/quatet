@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpRight,
+  Calculator,
   ChevronLeft,
   ChevronRight,
   Mail,
@@ -23,13 +24,14 @@ import { MediaFrame } from './MediaFrame';
 
 interface CatalogueSlidesProps {
   onJumpToSlide: (index: number) => void;
+  onOpenBuilder: () => void;
 }
 
 const THEME_STYLES: Record<SlideTheme, string> = {
   ivory: 'bg-[#FAF5EC] text-[#2A0A0B] border-[#E5D8C3]',
 };
 
-export function CatalogueSlides({ onJumpToSlide }: CatalogueSlidesProps) {
+export function CatalogueSlides({ onJumpToSlide, onOpenBuilder }: CatalogueSlidesProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
@@ -143,14 +145,24 @@ export function CatalogueSlides({ onJumpToSlide }: CatalogueSlidesProps) {
                         trang.
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onJumpToSlide(1)}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#781214] hover:bg-[#5A0D0E] text-white text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer"
-                    >
-                      <span>Xem từ trên xuống</span>
-                      <ArrowDown className="w-4 h-4" />
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+                      <button
+                        type="button"
+                        onClick={onOpenBuilder}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#781214] text-[#781214] hover:bg-[#781214] hover:text-white text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <Calculator className="w-4 h-4" />
+                        <span>Tự thiết kế</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onJumpToSlide(1)}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#781214] hover:bg-[#5A0D0E] text-white text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <span>Xem từ trên xuống</span>
+                        <ArrowDown className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="mt-4 pt-4 border-t border-[#EFE5D4] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
